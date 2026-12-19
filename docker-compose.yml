@@ -1,0 +1,76 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    healthcheck:
+      test: ["CMD","cub","zk-ready","localhost","2181","10"]
+      interval: 10s
+      timeout: 15s
+      retries: 12
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    ports: ["127.0.0.1:9092:9092"]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+    healthcheck:
+      test: ["CMD","kafka-topics","--bootstrap-server","localhost:29092","--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 18
+    volumes: ["kafka_data:/var/lib/kafka/data"]
+  kafka-ui:
+    image: provectuslabs/kafka-ui:v0.7.2
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports: ["127.0.0.1:8085:8080"]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: pulsesearch
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+  cassandra:
+    image: cassandra:4.1
+    ports: ["127.0.0.1:9042:9042"]
+    environment:
+      CASSANDRA_CLUSTER_NAME: pulsesearch
+      CASSANDRA_DC: datacenter1
+      MAX_HEAP_SIZE: 1G
+      HEAP_NEWSIZE: 256M
+    volumes: ["cassandra_data:/var/lib/cassandra"]
+    healthcheck:
+      test: ["CMD-SHELL","cqlsh -e 'DESCRIBE KEYSPACES'"]
+      interval: 15s
+      timeout: 10s
+      retries: 24
+  backend:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      TWITTERAPI_IO_KEY: ${TWITTERAPI_IO_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      ALLOW_LIVE: ${ALLOW_LIVE:-false}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      CASSANDRA_HOST: cassandra
+      DATA_DIR: /app/runtime
+    volumes: ["./data/runtime:/app/runtime"]
+    # Demo starts without external services; live mode needs their health checks.
+  frontend:
+    build: ./interface
+    ports: ["127.0.0.1:5173:80"]
+    depends_on: [backend]
+volumes:
+  kafka_data:
+  cassandra_data:

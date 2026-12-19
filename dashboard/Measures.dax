@@ -1,0 +1,10 @@
+// Create each measure separately on the Posts table.
+Total Posts = COUNTROWS(Posts)
+Valid Labels = CALCULATE([Total Posts], Posts[analysis_status] = "ok")
+Unknown Labels = CALCULATE([Total Posts], Posts[sentiment] = "unknown")
+Positive Posts = SUM(Posts[is_positive])
+Neutral Posts = SUM(Posts[is_neutral])
+Negative Posts = SUM(Posts[is_negative])
+Positive Rate = DIVIDE([Positive Posts], [Valid Labels])
+Engagement = SUM(Posts[likes]) + SUM(Posts[retweets]) + SUM(Posts[replies]) + SUM(Posts[quotes])
+Mean Sentiment = AVERAGE(Posts[sentiment_score])

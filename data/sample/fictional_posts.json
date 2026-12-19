@@ -1,0 +1,170 @@
+[
+  {
+    "language": "en",
+    "text": "The update about {topic} is excellent."
+  },
+  {
+    "language": "en",
+    "text": "I love the practical ideas about {topic}."
+  },
+  {
+    "language": "en",
+    "text": "A useful discussion of {topic} today."
+  },
+  {
+    "language": "en",
+    "text": "Great progress on {topic}."
+  },
+  {
+    "language": "en",
+    "text": "Happy to see new developments in {topic}."
+  },
+  {
+    "language": "en",
+    "text": "This is a good step for {topic}."
+  },
+  {
+    "language": "en",
+    "text": "The situation with {topic} is terrible."
+  },
+  {
+    "language": "en",
+    "text": "I am worried about {topic}."
+  },
+  {
+    "language": "en",
+    "text": "The approach to {topic} failed."
+  },
+  {
+    "language": "en",
+    "text": "Disappointed by the news about {topic}."
+  },
+  {
+    "language": "en",
+    "text": "The report describes a risk related to {topic}."
+  },
+  {
+    "language": "en",
+    "text": "A poor outcome for {topic}."
+  },
+  {
+    "language": "en",
+    "text": "The meeting on {topic} starts at noon."
+  },
+  {
+    "language": "en",
+    "text": "A report about {topic} appeared today."
+  },
+  {
+    "language": "en",
+    "text": "The article lists three facts about {topic}."
+  },
+  {
+    "language": "en",
+    "text": "The committee discussed {topic} yesterday."
+  },
+  {
+    "language": "en",
+    "text": "A new document about {topic} is available."
+  },
+  {
+    "language": "en",
+    "text": "The agenda includes {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Un excellent résultat pour {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Une discussion utile sur {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Bravo pour cette initiative sur {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Un progrès génial concernant {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Je suis déçu par {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Un mauvais résultat pour {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Ce processus sur {topic} est lent."
+  },
+  {
+    "language": "fr",
+    "text": "Je suis inquiet au sujet de {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Une réunion sur {topic} est annoncée."
+  },
+  {
+    "language": "fr",
+    "text": "Le document décrit {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Le rapport mentionne {topic}."
+  },
+  {
+    "language": "fr",
+    "text": "Un article sur {topic} paraît demain."
+  },
+  {
+    "language": "ar",
+    "text": "هذا تقدم ممتاز في {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "خبر رائع حول {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "هذا اقتراح مفيد بشأن {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "نتيجة جيد في {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "هذا وضع سيئ حول {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "هذا فشل في {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "هناك خطر متعلق ب {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "هذا خبر مقلق حول {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "صدر تقرير عن {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "اجتماع حول {topic} غدا."
+  },
+  {
+    "language": "ar",
+    "text": "هذا مقال عن {topic}."
+  },
+  {
+    "language": "ar",
+    "text": "تم نشر معلومات حول {topic}."
+  }
+]

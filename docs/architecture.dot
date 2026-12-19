@@ -1,0 +1,27 @@
+digraph Pipeline {
+ graph [bgcolor="#FFFFFF",rankdir=TB,margin=.15,pad=.35,nodesep=.38,ranksep=.54,fontname="DejaVu Sans",label="PulseSearch AI  |  Live and offline analysis",labelloc=t,fontsize=22,fontcolor="#172A40"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,margin=".21,.13",color="#B9CAD8",fillcolor="#F2F6F9",fontcolor="#142A3F"];
+ edge [color="#607E99",arrowsize=.78,fontname="DejaVu Sans",fontsize=10,fontcolor="#536A7D"];
+ UI [label="React + Vite\nSearch, job status and dashboard",fillcolor="#DBEAFE"];
+ API [label="FastAPI\nValidation and bounded background job",fillcolor="#DBEAFE"];
+ collection [label="TwitterAPI.io\nSearch + pagination + deduplication"];
+ raw [label="Kafka raw_tweets\nStart at fresh offsets",fillcolor="#FFF1D5"];
+ consumer [label="Consumer\nRun ID and message count validation",fillcolor="#FFF1D5"];
+ LLM [label="OpenAI\nTopic-aware sentiment + category\nValidated response schema",fillcolor="#DDF4E8"];
+ sample [label="Fictional fixture\nNo network calls",fillcolor="#EDE4FA"];
+ baseline [label="Keyword baseline\nNo paid model or infrastructure",fillcolor="#EDE4FA"];
+ result [label="Structured analysis result\nMode, metrics, unknown labels",fillcolor="#DDF4E8"];
+ kafka [label="Kafka\nanalyzed_tweets",fillcolor="#FFF1D5"];
+ cassandra [label="Cassandra\nrun_id + tweet_id"];
+ exports [label="Run-specific JSON / CSV\nSpreadsheet-safe Power BI export"];
+ chart [label="React dashboard"];
+ powerbi [label="Power BI Desktop\nCSV import + refresh"];
+ UI -> API; API -> collection [label="live (opt-in)"]; API -> sample [label="demo (default)"];
+ collection -> raw -> consumer -> LLM; sample -> baseline;
+ LLM -> result; LLM -> kafka [label="live only"]; LLM -> cassandra [label="live only"]; baseline -> result;
+ result -> exports; result -> chart; exports -> powerbi;
+ {rank=same; collection; sample}
+ {rank=same; LLM; baseline}
+ {rank=same; kafka; cassandra; result}
+ {rank=same; chart; exports}
+}

@@ -1,0 +1,4 @@
+Dashboard Dashboard [ 'Total tweets\n42', 'Positive\n14', 'Neutral\n14', 'Negative\n14' ]
+Download: 7e5f73b9-ad29-4027-b86f-46880b178bcb.csv
+History: 1
+Page errors: []

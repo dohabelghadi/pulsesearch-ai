@@ -1,0 +1,25 @@
+text,language,label
+"An excellent outcome for the team",en,positive
+"The changes are really useful",en,positive
+"What a wonderful experience",en,positive
+"The report is great, thanks",en,positive
+"This is not good at all",en,negative
+"The experiment failed again",en,negative
+"The deadline was a terrible experience",en,negative
+"Not a bad outcome, actually",en,positive
+"Meeting is scheduled for Tuesday",en,neutral
+"The file includes four sections",en,neutral
+"There are three reports in the archive",en,neutral
+"The schedule changed yesterday",en,neutral
+"Une solution utile pour le projet",fr,positive
+"C'est vraiment formidable",fr,positive
+"Je suis déçu du résultat",fr,negative
+"Ce n'est pas génial",fr,negative
+"Le rapport est disponible",fr,neutral
+"Le cours commence demain",fr,neutral
+"هذا خبر رائع",ar,positive
+"أحب هذا الإنجاز",ar,positive
+"هذا فشل واضح",ar,negative
+"هذا غير جيد",ar,negative
+"صدر التقرير اليوم",ar,neutral
+"تم الإعلان عن الاجتماع",ar,neutral

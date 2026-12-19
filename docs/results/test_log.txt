@@ -1,0 +1,26 @@
+test_consumer_filters_run (test_live_adapters.TestLiveAdapters.test_consumer_filters_run) ... ok
+test_invalid_results_shape (test_live_adapters.TestLiveAdapters.test_invalid_results_shape) ... ok
+test_live_orchestration_mocked (test_live_adapters.TestLiveAdapters.test_live_orchestration_mocked) ... ok
+test_repeated_cursor_stops_collection (test_live_adapters.TestLiveAdapters.test_repeated_cursor_stops_collection) ... ok
+test_csv_safe (test_pipeline.TestAnalysis.test_csv_safe) ... ok
+test_duplicates (test_pipeline.TestAnalysis.test_duplicates) ... ok
+test_export_schema (test_pipeline.TestAnalysis.test_export_schema) ... ok
+test_invalid (test_pipeline.TestAnalysis.test_invalid) ... ok
+test_missing_unknown (test_pipeline.TestAnalysis.test_missing_unknown) ... ok
+test_valid (test_pipeline.TestAnalysis.test_valid) ... ok
+test_api (test_pipeline.TestPipeline.test_api) ... ok
+test_live_disabled (test_pipeline.TestPipeline.test_live_disabled) ... ok
+test_offline_end_to_end (test_pipeline.TestPipeline.test_offline_end_to_end) ... ok
+test_baseline (test_pipeline.TestQuery.test_baseline) ... ok
+test_demo_language (test_pipeline.TestQuery.test_demo_language) ... ok
+test_demo_limit (test_pipeline.TestQuery.test_demo_limit) ... ok
+test_empty (test_pipeline.TestQuery.test_empty) ... ok
+test_filters (test_pipeline.TestQuery.test_filters) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.131s
+
+OK
+Collected so far: 1/5
+Waiting 0 seconds because of free-tier rate limit...
+Collected so far: 1/5

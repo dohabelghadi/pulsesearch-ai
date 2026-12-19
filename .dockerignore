@@ -1,0 +1,12 @@
+.env
+.env.*
+.venv
+**/__pycache__
+**/node_modules
+**/dist
+data/raw
+data/processed
+data/exports
+**/*.pbix
+.git
+data/runtime/
