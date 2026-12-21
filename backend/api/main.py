@@ -61,7 +61,7 @@ def _job(id, payload):
 
 @app.get("/api/health")
 def health():
-    return {"status":"ok","live_enabled":bool(settings.ALLOW_LIVE and settings.TWITTERAPI_IO_KEY and settings.OPENAI_API_KEY),
+    return {"status":"ok","live_enabled":bool(settings.ALLOW_LIVE and (settings.SORSA_API_KEY or settings.TWITTERAPI_IO_KEY) and settings.OPENAI_API_KEY),
             "version":"2.0.0"}
 
 @app.post("/api/jobs",status_code=202)

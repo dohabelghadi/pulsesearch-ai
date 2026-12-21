@@ -58,6 +58,7 @@ services:
     build: .
     ports: ["127.0.0.1:8000:8000"]
     environment:
+      SORSA_API_KEY: ${SORSA_API_KEY:-}
       TWITTERAPI_IO_KEY: ${TWITTERAPI_IO_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}

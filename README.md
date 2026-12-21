@@ -68,7 +68,7 @@ The system addresses three connected engineering problems:
 
 | Component | Live mode | Offline demo |
 |:--|:--|:--|
-| Input data | TwitterAPI.io advanced search | 42 fictional posts and synthetic engagement |
+| Input data | TwitterAPI.io advanced search or Sorsa search | 42 fictional posts and synthetic engagement |
 | Sentiment | Configured OpenAI chat model | Deterministic keyword baseline |
 | Language and category | Model-generated language/category | Fixture language; general discussion |
 | Kafka / Cassandra | Used | Bypassed entirely |
@@ -133,7 +133,7 @@ For a selected topic such as AI, expansion may include artificial intelligence, 
 
 ### 3.2 Collection controls
 
-The provider requests the advanced-search endpoint with a cursor, stops at the requested limit or at a maximum of 20 pages, and avoids repeating previously seen cursors. Records are deduplicated by their normalized string tweet ID. HTTP 429 and server-side status codes are retried with increasing waiting intervals; individual requests have a 40-second timeout. No missing records are synthesized when the live search returns fewer results than requested.
+The provider requests the advanced-search endpoint with a cursor, stops at the requested limit or at a maximum of 20 pages, and avoids repeating previously seen cursors. Records are deduplicated by their normalized string tweet ID. For TwitterAPI.io, HTTP 429 and server-side status codes are retried with increasing waiting intervals; individual requests have a 40-second timeout. No missing records are synthesized when the live search returns fewer results than requested.
 
 The provider normalizes:
 
@@ -462,7 +462,7 @@ python -m scripts.run_demo --topic AI --limit 30
 
 ### 11.2 Live mode (opt-in)
 
-1. Copy `.env.example` to `.env` and add your own TwitterAPI.io and OpenAI API keys. Set `ALLOW_LIVE=true`. Never commit this file.
+1. Copy `.env.example` to `.env` and add your OpenAI key and either `TWITTERAPI_IO_KEY` or `SORSA_API_KEY`. The latter selects [Sorsa search](https://api.sorsa.io/migrate-from-twitterapi-io) if both are present. Each page can incur a charge. Sorsa requests are not automatically retried. Set `ALLOW_LIVE=true`. Never commit this file.
 2. Install full dependencies using `python -m pip install -r requirements.txt`.
 3. Start the infrastructure:
 

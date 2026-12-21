@@ -12,6 +12,22 @@ from backend.tweet_providers.twitterapi_io_provider import TwitterAPIIOProvider
 from backend.openai_analysis.analyzer import merge_results
 
 class TestLiveAdapters(unittest.TestCase):
+    def test_sorsa_search(self):
+        with patch.object(settings, "SORSA_API_KEY", "mock"), patch("httpx.post") as post:
+            post.return_value.json.return_value = {
+                "tweets": [{"id": "42", "full_text": "Test", "user": {"username": "demo"},
+                            "likes_count": 3, "view_count": 12}],
+                "next_cursor": "same",
+            }
+            rows = TwitterAPIIOProvider().search_tweets("test", query_type="Top", sleep_seconds=0)
+            self.assertEqual(post.call_count, 2)
+            self.assertEqual(post.call_args.kwargs["headers"], {"ApiKey": "mock"})
+            self.assertEqual(post.call_args.kwargs["json"],
+                             {"query": "test", "order": "popular", "next_cursor": "same"})
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["tweet_url"], "https://x.com/demo/status/42")
+            self.assertEqual((rows[0]["likes"], rows[0]["views"]), (3, 12))
+
     def test_repeated_cursor_stops_collection(self):
         provider=object.__new__(TwitterAPIIOProvider)
         response=MagicMock()
