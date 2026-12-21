@@ -36,7 +36,7 @@ def run_pipeline(payload, run_id, progress):
         if payload.time_range != "none" or payload.query_type != "Latest":
             notices.append("Live search time range and ranking do not apply to the offline sample.")
     else:
-        if not settings.ALLOW_LIVE or not settings.OPENAI_API_KEY or not settings.TWITTERAPI_IO_KEY:
+        if not settings.ALLOW_LIVE or not settings.OPENAI_API_KEY or not (settings.SORSA_API_KEY or settings.TWITTERAPI_IO_KEY):
             raise ValueError("Live mode is disabled or credentials are missing.")
         rows, query = collect_live(payload)
     if not rows:
